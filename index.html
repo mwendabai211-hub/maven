@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zambia Student Hub | Kamoto Emmanuel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f7ed;
+      color: #1e2a1e;
+      line-height: 1.4;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #000;
+      color: white;
+      padding: 6px 12px;
+      text-decoration: none;
+      font-weight: 500;
+      z-index: 100;
+    }
+    .skip-link:focus { top: 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.2rem;
+    }
+
+    header {
+      background: #198A00;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(0,0,0,0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    .uni-logo {
+      height: 42px;
+      width: auto;
+    }
+
+    .uni-name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #FFD966;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: rgba(255,255,240,0.2);
+      border: 1.5px solid #FFC107;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-btn i { font-size: 0.9rem; }
+    .nav-btn:hover {
+      background: #EF7E12;
+      border-color: #FFF1b5;
+      transform: translateY(-2px);
+    }
+    .nav-btn.active {
+      background: #EF7E12;
+      border-color: #FFD966;
+      color: #1e2a1e;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .logout-btn {
+      background: #E2001A;
+      border-color: #FFAAAA;
+    }
+    .logout-btn:hover {
+      background: #b00014;
+    }
+
+    main {
+      padding: 1.8rem 0 2.5rem;
+      min-height: 60vh;
+    }
+
+    .page {
+      display: none;
+      animation: fade 0.2s ease;
+    }
+    .page.active-page { display: block; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(5px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .auth-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: stretch;
+      margin: 1rem 0;
+    }
+    .auth-card {
+      flex: 1;
+      min-width: 280px;
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      border-top: 6px solid #EF7E12;
+    }
+    .auth-card h2 {
+      color: #198A00;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+    .side-img-small {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .side-img-small img {
+      width: 100%;
+      max-width: 160px;
+      height: auto;
+      border-radius: 20px;
+      border: 2px solid #EF7E12;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .input-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 0.85rem;
+      color: #1e2a1e;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 40px;
+      border: 1.5px solid #c0d4b5;
+      font-family: 'Inter', sans-serif;
+      background: #fefef9;
+    }
+    .input-group input:focus {
+      outline: 2px solid #EF7E12;
+      border-color: transparent;
+    }
+    .auth-btn {
+      background: #198A00;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      transition: 0.2s;
+    }
+    .auth-btn:hover { background: #0f6600; }
+    .switch-auth {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+    }
+    .switch-auth a {
+      color: #EF7E12;
+      cursor: pointer;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .error-msg {
+      color: #E2001A;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      text-align: center;
+    }
+    .demo-note {
+      background: #FEF5E8;
+      border-radius: 16px;
+      padding: 0.5rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #b05200;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      border-left: 8px solid #EF7E12;
+      border-bottom: 2px solid #198A00;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .avatar-icon {
+      background: #198A00;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #EF7E12;
+      border: 2px solid #FFD966;
+    }
+    .student-details h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.2rem;
+      color: #198A00;
+    }
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+    .info-item {
+      background: #eef3ea;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-left: 3px solid #EF7E12;
+    }
+    .feature-img-small {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin: 0.8rem 0;
+      border: 2px solid #EF7E12;
+    }
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 1rem;
+      flex: 1 1 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      border-top: 4px solid #198A00;
+    }
+    .btn-primary, .btn-secondary {
+      border: none;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 0.6rem;
+    }
+    .btn-primary { background: #198A00; color: white; }
+    .btn-primary:hover { background: #0f6600; }
+    .btn-secondary { background: transparent; border: 1.5px solid #EF7E12; color: #b05200; }
+    .grades-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      font-size: 0.8rem;
+    }
+    .grades-table th, .grades-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e0e7e0;
+    }
+    .grades-table th { background: #198A00; color: white; }
+    .grade-A { color: #198A00; font-weight: bold; }
+    .grade-B { color: #EF7E12; font-weight: bold; }
+    .inclusion-banner {
+      background: #FEF5E8;
+      border-radius: 20px;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 1.2rem 0;
+      border-left: 6px solid #EF7E12;
+      font-size: 0.85rem;
+    }
+    .message-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+    }
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #198A00;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 16px;
+      border: 1px solid #c0d4b5;
+    }
+    .send-btn {
+      background: #EF7E12;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .footer {
+      background: #198A00;
+      color: #FFEED6;
+      padding: 1rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 3px solid #EF7E12;
+    }
+    .toast-msg {
+      background: #198A00;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 750px) {
+      .auth-wrapper { flex-direction: column; }
+      .side-img-small { flex-direction: row; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo-area">
+        <img class="uni-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23198A00' stroke='%23EF7E12' stroke-width='3'/%3E%3Cpath d='M50 25 L70 45 L58 55 L50 48 L42 55 L30 45 Z' fill='%23EF7E12' /%3E%3Ctext x='50' y='75' text-anchor='middle' fill='%23FFD966' font-size='28' font-weight='bold'%3E%3C/text%3E%3C/svg%3E" alt="Crest">
+        <span class="uni-name">KAMOTO'S PORTAL</span>
+      </div>
+      <div class="nav-links" id="navLinks"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="container">
+  
+  <!-- LOGIN + SIGNUP PAGE -->
+  <div id="auth-page" class="page active-page">
+    <div class="auth-wrapper">
+      <div class="side-img-small">
+        <img src="https://picsum.photos/id/104/150/150" alt="Campus">
+        <img src="https://picsum.photos/id/169/150/150" alt="Students">
+      </div>
+      
+      <!-- LOGIN CARD -->
+      <div class="auth-card">
+        <h2><i class="fas fa-sign-in-alt"></i> Student Login</h2>
+        <form id="loginForm">
+          <div class="input-group"><label>📧 Student Number / Email</label><input type="text" id="loginEmail" placeholder="12345 or student@uni.zm" required></div>
+          <div class="input-group"><label>🔒 Password</label><input type="password" id="loginPassword" placeholder="••••••" required></div>
+          <button type="submit" class="auth-btn"><i class="fas fa-arrow-right-to-bracket"></i> Login</button>
+          <div id="loginError" class="error-msg"></div>
+        </form>
+        <div class="demo-note">
+          <i class="fas fa-info-circle"></i> Demo Account: <strong>Student No: 12345</strong> | Password: <strong>kmu12</strong>
+        </div>
+        <div class="switch-auth">Don't have an account? <a id="showSignupBtn">Create new account →</a></div>
+      </div>
+      
+      <!-- SIGNUP CARD -->
+      <div class="auth-card" id="signupCard" style="display: none;">
+        <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+        <form id="signupForm">
+          <div class="input-group"><label>👤 Full Name</label><input type="text" id="signupName" placeholder="Kamoto Emmanuel" required></div>
+          <div class="input-group"><label>📧 Email / Student Number</label><input type="text" id="signupEmail" placeholder="student@uni.zm or 12345" required></div>
+          <div class="input-group"><label>🔐 Password</label><input type="password" id="signupPassword" placeholder="min 4 characters" required></div>
+          <div class="input-group"><label>📚 Program</label><select id="signupProgram"><option>BSc Cyber Security</option><option>BSc Computer Science</option><option>BSc Information Technology</option></select></div>
+          <button type="submit" class="auth-btn"><i class="fas fa-user-check"></i> Register</button>
+          <div id="signupError" class="error-msg"></div>
+        </form>
+        <div class="switch-auth">Already have an account? <a id="showLoginBtn">Login here →</a></div>
+      </div>
+      
+      <div class="side-img-small">
+        <img src="https://picsum.photos/id/20/150/150" alt="Library">
+        <img src="https://picsum.photos/id/26/150/150" alt="Tech">
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard-page" class="page">
+    <div class="profile-card" id="profileCard">
+      <div class="avatar-icon"><i class="fas fa-user-graduate"></i></div>
+      <div class="student-details">
+        <h2 id="displayName">Kamoto Emmanuel</h2>
+        <div class="info-grid">
+          <span class="info-item"><i class="fas fa-id-card"></i> Student No: <span id="displayStudentId">12345</span></span>
+          <span class="info-item"><i class="fas fa-shield-alt"></i> <span id="displayProgram">BSc Cyber Security</span></span>
+          <span class="info-item"><i class="fas fa-calendar"></i> Year 3</span>
+          <span class="info-item"><i class="fas fa-envelope"></i> <span id="displayEmail">kamoto@uni.zm</span></span>
+        </div>
+      </div>
+    </div>
+    <img class="feature-img-small" src="https://picsum.photos/id/104/900/200" alt="Campus scene">
+    <div class="card-grid">
+      <div class="card"><i class="fas fa-chart-line"></i><h3>Progress</h3><p>GPA: 8.7 | Credits: 100/120</p><button class="btn-primary explore-btn" data-nav="academics">View Grades</button></div>
+      <div class="card"><i class="fas fa-tasks"></i><h3>Upcoming</h3><p>Network Lab: May 20<br>Project: June 1</p><button class="btn-secondary" onclick="alert('Reminder set! Check your email.')">Remind me</button></div>
+      <div class="card"><i class="fas fa-laptop-code"></i><h3>Cyber Lab</h3><p>CTF events, mentorship.</p><a href="#" class="btn-secondary" data-page="messages">Send message</a></div>
+    </div>
+    <div class="inclusion-banner"><i class="fas fa-universal-access"></i> <strong>Inclusive Education</strong> — Accessible learning for all abilities.</div>
+  </div>
+
+  <!-- ACADEMICS + GRADES -->
+  <div id="academics-page" class="page">
+    <h1 style="font-size: 1.6rem; color:#198A00;"><i class="fas fa-graduation-cap"></i> Academics & Grades</h1>
+    <img class="feature-img-small" src="https://picsum.photos/id/20/900/180" alt="Study">
+    <h3 style="margin: 1rem 0 0.5rem;">📊 Semester Results</h3>
+    <table class="grades-table">
+      <thead><tr><th>Course</th><th>Grade</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Network Forensics</td><td class="grade-A">A</td><td>Passed</td></tr>
+        <tr><td>Penetration Testing</td><td class="grade-A">A-</td><td>Passed</td></tr>
+        <tr><td>Cryptography</td><td class="grade-B">B+</td><td>Passed</td></tr>
+        <tr><td>Cloud Security</td><td class="grade-A">A</td><td>Passed</td></tr>
+        <tr><td>Final Year Project</td><td>In Progress</td><td>Ongoing</td></tr>
+      </tbody>
+    </table>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0;"><span class="info-item">📖 Credits: 100/120</span><span class="info-item">⭐ GPA: 8.7</span><span class="info-item">🏆 Labs: 7/9</span></div>
+    <div class="card-grid"><div class="card"><i class="fas fa-calendar"></i><h3>Exams</h3><p>May 22: Forensics Lab<br>June 5: Project</p></div><div class="card"><i class="fas fa-download"></i><h3>Resources</h3><button class="btn-secondary" onclick="alert('Syllabus sent to your email')">Download</button></div></div>
+  </div>
+
+  <!-- INCLUSION PAGE -->
+  <div id="inclusion-page" class="page">
+    <h1 style="font-size: 1.6rem; color:#198A00;"><i class="fas fa-heart"></i> Inclusion Hub</h1>
+    <img class="feature-img-small" src="https://picsum.photos/id/169/900/180" alt="Diverse group">
+    <div class="inclusion-banner"><i class="fas fa-globe"></i> Universal design, assistive tech, mental wellness.</div>
+    <div class="card-grid"><div class="card"><i class="fas fa-accessible-icon"></i><h3>Accessibility</h3><button class="btn-primary" onclick="alert('Email accessible@uni.zm for support')">Contact</button></div><div class="card"><i class="fas fa-users"></i><h3>Cultural Centers</h3><button class="btn-secondary" onclick="alert('Visit Student Union building')">Learn</button></div><div class="card"><i class="fas fa-hand-sparkles"></i><h3>Student Council</h3><a href="#" class="btn-primary" data-page="messages">Join</a></div></div>
+  </div>
+
+  <!-- MESSAGE FORM -->
+  <div id="messages-page" class="page">
+    <h1 style="font-size: 1.6rem;"><i class="fas fa-envelope"></i> Send Message</h1>
+    <div class="message-card">
+      <form id="contactForm" action="https://formspree.io/f/xqapjrrj" method="POST">
+        <input type="hidden" name="_subject" value="Portal Message">
+        <div class="form-group"><label>Your Name</label><input type="text" name="name" required></div>
+        <div class="form-group"><label>Your Email</label><input type="email" name="email" required></div>
+        <div class="form-group"><label>Subject</label><input type="text" name="subject" required></div>
+        <div class="form-group"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+        <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i> Send →</button>
+        <div id="formFeedback"></div>
+      </form>
+      <div style="margin-top: 10px; font-size:0.75rem;">Direct: <a href="mailto:kamotoemmanuel1@gmail.com">kamotoemmanuel1@gmail.com</a></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="container"><p>Kamoto Emmanuel | Student No: 20241074 | 📞 +260 97 646 9886 | 📧 kamotoemmanuel1@gmail.com</p></div></footer>
+
+<script>
+  (function() {
+    const authPage = document.getElementById('auth-page');
+    const dashboardPage = document.getElementById('dashboard-page');
+    const academicsPage = document.getElementById('academics-page');
+    const inclusionPage = document.getElementById('inclusion-page');
+    const messagesPage = document.getElementById('messages-page');
+    const pages = { dashboard: dashboardPage, academics: academicsPage, inclusion: inclusionPage, messages: messagesPage };
+    const navContainer = document.getElementById('navLinks');
+    
+    let currentUser = null;
+    
+    // DEFAULT ACCOUNT: student number 12345, password kmu12
+    const DEFAULT_USER = {
+      fullName: "Kamoto Emmanuel",
+      email: "12345",
+      studentNumber: "12345",
+      password: "kmu12",
+      program: "BSc Cyber Security",
+      sin: "20241074"
+    };
+    
+    // Initialize default account in localStorage if not exists
+    function initDefaultAccount() {
+      let users = JSON.parse(localStorage.getItem('studentsDB') || '[]');
+      const defaultExists = users.some(u => u.email === DEFAULT_USER.email || u.studentNumber === DEFAULT_USER.studentNumber);
+      if (!defaultExists) {
+        users.push(DEFAULT_USER);
+        localStorage.setItem('studentsDB', JSON.stringify(users));
+      }
+    }
+    
+    function updateProfileUI() {
+      if (!currentUser) return;
+      document.getElementById('displayName').innerText = currentUser.fullName || 'Kamoto Emmanuel';
+      const displayStudentIdSpan = document.getElementById('displayStudentId');
+      if (displayStudentIdSpan) {
+        displayStudentIdSpan.innerText = currentUser.studentNumber || currentUser.email || '12345';
+      }
+      document.getElementById('displayEmail').innerText = currentUser.email || currentUser.studentNumber;
+      document.getElementById('displayProgram').innerText = currentUser.program || 'BSc Cyber Security';
+    }
+    
+    function saveUser(user) {
+      let users = JSON.parse(localStorage.getItem('studentsDB') || '[]');
+      const existingIndex = users.findIndex(u => u.email === user.email || u.studentNumber === user.studentNumber);
+      if (existingIndex >= 0) users[existingIndex] = user;
+      else users.push(user);
+      localStorage.setItem('studentsDB', JSON.stringify(users));
+    }
+    
+    function findUser(identifier, password) {
+      let users = JSON.parse(localStorage.getItem('studentsDB') || '[]');
+      // Check by email OR student number
+      return users.find(u => (u.email === identifier || u.studentNumber === identifier) && u.password === password);
+    }
+    
+    function userExists(identifier) {
+      let users = JSON.parse(localStorage.getItem('studentsDB') || '[]');
+      return users.some(u => u.email === identifier || u.studentNumber === identifier);
+    }
+    
+    function renderNav() {
+      navContainer.innerHTML = '';
+      const items = ['dashboard', 'academics', 'inclusion', 'messages'];
+      items.forEach(id => {
+        let label = { dashboard:'Dashboard', academics:'Grades', inclusion:'Inclusion', messages:'Message' }[id];
+        let icon = { dashboard:'fa-home', academics:'fa-book', inclusion:'fa-heart', messages:'fa-envelope' }[id];
+        let a = document.createElement('a');
+        a.href = '#';
+        a.className = 'nav-btn';
+        a.setAttribute('data-page', id);
+        a.innerHTML = `<i class="fas ${icon}"></i> ${label}`;
+        a.addEventListener('click', (e) => { e.preventDefault(); if(currentUser) showPage(id); });
+        navContainer.appendChild(a);
+      });
+      let logoutBtn = document.createElement('a');
+      logoutBtn.className = 'nav-btn logout-btn';
+      logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+      logoutBtn.addEventListener('click', (e) => { e.preventDefault(); logout(); });
+      navContainer.appendChild(logoutBtn);
+    }
+    
+    function showPage(pageId) {
+      if (!currentUser) return;
+      Object.values(pages).forEach(p => { if(p) p.classList.remove('active-page'); });
+      if (pages[pageId]) pages[pageId].classList.add('active-page');
+      else pages.dashboard.classList.add('active-page');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        let pg = btn.getAttribute('data-page');
+        if (pg === pageId) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      history.pushState(null, '', `#${pageId}`);
+    }
+    
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('activeStudent');
+      authPage.classList.add('active-page');
+      Object.values(pages).forEach(p => { if(p) p.classList.remove('active-page'); });
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginError').innerText = '';
+      history.pushState(null, '', ' ');
+    }
+    
+    function login(identifier, pwd) {
+      let user = findUser(identifier, pwd);
+      if (user) {
+        currentUser = user;
+        localStorage.setItem('activeStudent', JSON.stringify(user));
+        authPage.classList.remove('active-page');
+        updateProfileUI();
+        showPage('dashboard');
+        return true;
+      } else {
+        document.getElementById('loginError').innerText = 'Invalid Student Number/Email or Password. Try: 12345 / kmu12';
+        return false;
+      }
+    }
+    
+    function signup(fullName, identifier, password, program) {
+      if (userExists(identifier)) {
+        document.getElementById('signupError').innerText = 'Student number or email already registered. Login instead.';
+        return false;
+      }
+      if (password.length < 4) { document.getElementById('signupError').innerText = 'Password too short (min 4 chars)'; return false; }
+      const newUser = { 
+        fullName, 
+        email: identifier, 
+        studentNumber: identifier, 
+        password, 
+        program, 
+        sin: '2024' + Math.floor(Math.random()*1000) 
+      };
+      saveUser(newUser);
+      currentUser = newUser;
+      localStorage.setItem('activeStudent', JSON.stringify(newUser));
+      authPage.classList.remove('active-page');
+      updateProfileUI();
+      showPage('dashboard');
+      return true;
+    }
+    
+    function checkStoredSession() {
+      initDefaultAccount(); // ensure demo account exists
+      const stored = localStorage.getItem('activeStudent');
+      if (stored) {
+        try {
+          currentUser = JSON.parse(stored);
+          authPage.classList.remove('active-page');
+          updateProfileUI();
+          let hash = window.location.hash.substring(1);
+          if (hash && pages[hash]) showPage(hash);
+          else showPage('dashboard');
+        } catch(e) { logout(); }
+      } else {
+        authPage.classList.add('active-page');
+      }
+    }
+    
+    const signupCard = document.getElementById('signupCard');
+    const showSignupBtn = document.getElementById('showSignupBtn');
+    const showLoginBtn = document.getElementById('showLoginBtn');
+    showSignupBtn.addEventListener('click', () => { document.querySelector('.auth-card:first-of-type').style.display = 'none'; signupCard.style.display = 'block'; });
+    showLoginBtn.addEventListener('click', () => { signupCard.style.display = 'none'; document.querySelector('.auth-card:first-of-type').style.display = 'block'; });
+    
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let identifier = document.getElementById('loginEmail').value.trim();
+      let pwd = document.getElementById('loginPassword').value.trim();
+      login(identifier, pwd);
+    });
+    
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let name = document.getElementById('signupName').value.trim();
+      let identifier = document.getElementById('signupEmail').value.trim();
+      let pwd = document.getElementById('signupPassword').value.trim();
+      let program = document.getElementById('signupProgram').value;
+      if (!name || !identifier || !pwd) { document.getElementById('signupError').innerText = 'All fields required'; return; }
+      signup(name, identifier, pwd, program);
+    });
+    
+    document.body.addEventListener('click', (e) => {
+      let trigger = e.target.closest('[data-page]');
+      if (trigger && currentUser) {
+        e.preventDefault();
+        let pg = trigger.getAttribute('data-page');
+        if (pages[pg]) showPage(pg);
+      } else if (trigger && !currentUser && !trigger.closest('#auth-page')) {
+        e.preventDefault();
+        alert('Please login first. Use Student No: 12345, Password: kmu12');
+      }
+      let explore = e.target.closest('.explore-btn');
+      if (explore && currentUser) {
+        let target = explore.getAttribute('data-nav');
+        if (target && pages[target]) showPage(target);
+      }
+    });
+    
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const fd = new FormData(contactForm);
+        const fb = document.getElementById('formFeedback');
+        fb.innerHTML = '<span class="toast-msg">Sending...</span>';
+        try {
+          let res = await fetch(contactForm.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+          if (res.ok) { fb.innerHTML = '<span class="toast-msg" style="background:#EF7E12;">✅ Message sent to Kamoto!</span>'; contactForm.reset(); setTimeout(()=>fb.innerHTML='',3000); }
+          else throw new Error();
+        } catch(err) { fb.innerHTML = '<span class="toast-msg" style="background:#E2001A;">Error, use email directly.</span>'; }
+      });
+    }
+    
+    renderNav();
+    checkStoredSession();
+    signupCard.style.display = 'none';
+    document.querySelector('.auth-card:first-of-type').style.display = 'block';
+  })();
+</script>
+</body>
+</html>
